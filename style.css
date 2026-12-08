@@ -4,17 +4,21 @@
    Page structure: each top-level block (masthead, nav, section, footer) is a
    full-bleed "band" that carries the background; an inner .wrap holds the
    measure. Sections alternate paper / tint and each opens with a crimson rule,
-   so every section reads as its own block. */
+   so every section reads as its own block.
+
+   Light only (2026-12-08): the page ignores the OS dark setting. There is no
+   dark palette and no theme switch, by the organizer's choice (same as the
+   seminar site). Contrast ratios below are on --paper / --band / --crimson-wash. */
 
 :root {
-  --crimson: #9e1b32;          /* UA crimson */
+  --crimson: #9e1b32;          /* UA crimson: 7.9 / 7.1 / 6.1 */
   --crimson-deep: #7a1427;
   --crimson-wash: #eddfe3;     /* shading for breaks in the schedule */
   --paper: #ffffff;
   --band: #f5f1f2;             /* alternating section background */
-  --ink: #000000;
-  --ink-body: #2a2a2a;
-  --ink-muted: #5f5f5f;
+  --ink: #111111;              /* headings, names: 18.9 / 16.9 / 14.6 */
+  --ink-body: #222222;         /* running text: 15.9 / 14.2 / 12.3 */
+  --ink-muted: #555555;        /* affiliations, footer, notes: 7.5 / 6.7 / 5.8 */
   --rule: #d6d6d6;
   --rule-strong: #8a8a8a;
   --tbd-bg: #fff4c2;
@@ -25,27 +29,11 @@
   --nav-height: 4.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --crimson: #e2647b;
-    --crimson-deep: #f08ea0;
-    --crimson-wash: #3d1922;
-    --paper: #161616;
-    --band: #1e1a1c;
-    --ink: #ffffff;
-    --ink-body: #dcdcdc;
-    --ink-muted: #a3a3a3;
-    --rule: #3a3a3a;
-    --rule-strong: #7a7a7a;
-    --tbd-bg: #4a3a00;
-    --tbd-ink: #ffe9a3;
-    --sticky-shadow: 0 1px 0 rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.5);
-  }
-}
-
 * { box-sizing: border-box; }
 
-html { color-scheme: light dark; }
+/* Native widgets (scrollbars, the <details> marker, the page canvas) stay
+   light even when the OS is in dark mode. */
+html { color-scheme: light; }
 
 body {
   margin: 0;
@@ -54,6 +42,8 @@ body {
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
   font-size: 1.0625rem;
   line-height: 1.6;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
   border-top: 0.6rem solid var(--crimson);
 }
 
